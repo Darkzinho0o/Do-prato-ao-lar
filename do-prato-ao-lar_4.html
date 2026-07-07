@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
+<meta name="theme-color" content="#5E8C61"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Do Prato ao Lar"/>
+<meta name="description" content="Iniciativa social que transforma o excedente das refeições escolares em marmitas para alunos em situação de vulnerabilidade."/>
+<title>Do Prato ao Lar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --sage: #5E8C61;
+    --sage-dark: #4a7050;
+    --orange: #F4A261;
+    --orange-dark: #e08c4a;
+    --cream: #FFF8E8;
+    --navy: #264653;
+    --white: #FFFFFF;
+    --gray-light: #f0ebe0;
+    --gray-text: #6b7280;
+    --error: #e05252;
+    --success: #4caf50;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    min-height: 100vh;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * { -webkit-tap-highlight-color: transparent; }
+
+  /* ── HEADER ── */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    box-shadow: 0 2px 12px rgba(38,70,83,0.08);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    text-decoration: none; cursor: pointer;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: var(--sage); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .logo-text { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); line-height: 1.1; }
+  .logo-text span { color: var(--sage); display: block; font-size: 0.7rem; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: 0.05em; }
+
+  nav { display: flex; align-items: center; gap: 1.2rem; }
+  nav a {
+    color: var(--navy); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; transition: color 0.2s; min-height: 44px; display: inline-flex; align-items: center;
+  }
+  nav a:hover { color: var(--sage); }
+  .btn-nav {
+    background: var(--sage); color: var(--white) !important;
+    padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .btn-nav:hover { background: var(--sage-dark) !important; }
+  .btn-nav-escola {
+    background: var(--orange); color: var(--white) !important;
+    padding: 0.5rem 1.2rem; border-radius: 8px; font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+  .btn-nav-escola:hover { background: var(--orange-dark) !important; }
+
+  .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.3rem; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--navy); margin: 5px 0; transition: 0.3s; }
+
+  /* ── PAGE VIEWS ── */
+  .page { display: none; padding-top: 68px; }
+  .page.active { display: block; }
+
+  /* ── ALERT BANNER ── */
+  .alert-banner {
+    background: var(--sage); color: var(--white);
+    text-align: center; padding: 0.75rem 2rem;
+    font-size: 0.88rem; font-weight: 500;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--cream);
+    min-height: calc(100vh - 68px - 46px);
+    display: flex; align-items: center;
+    padding: 5rem 2rem 4rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(94,140,97,0.12) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-eyebrow { display: inline-block; background: rgba(94,140,97,0.12); color: var(--sage); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.2rem; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; color: var(--navy); margin-bottom: 1.2rem; }
+  .hero h1 em { color: var(--sage); font-style: normal; }
+  .hero p { color: #4a5568; font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary { background: var(--orange); color: var(--white); border: none; padding: 0.85rem 1.8rem; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.15s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: var(--sage); border: 2px solid var(--sage); padding: 0.85rem 1.8rem; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-secondary:hover { background: var(--sage); color: var(--white); }
+
+  /* Hero visual */
+  .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--white); border-radius: 16px; padding: 1.4rem; box-shadow: 0 4px 20px rgba(38,70,83,0.08); display: flex; flex-direction: column; }
+  .stat-card.accent { background: var(--sage); }
+  .stat-card.accent .stat-num, .stat-card.accent .stat-label { color: var(--white); }
+  .stat-card.tall { grid-row: span 2; justify-content: center; }
+  .stat-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); font-weight: 700; line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.8rem; color: var(--gray-text); font-weight: 500; line-height: 1.3; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.6rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy); margin-bottom: 1rem; line-height: 1.25; }
+  .section-sub { color: var(--gray-text); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .about-text p { color: #4a5568; line-height: 1.8; margin-bottom: 1rem; }
+  .about-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .pill { background: rgba(94,140,97,0.1); color: var(--sage); font-size: 0.82rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 20px; }
+  .about-image-block { background: var(--cream); border-radius: 20px; padding: 2.5rem; text-align: center; border: 2px dashed rgba(94,140,97,0.3); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .big-emoji { font-size: 5rem; }
+  .about-image-block p { color: var(--gray-text); font-size: 0.9rem; line-height: 1.6; }
+
+  /* ── SOBRE O PROJETO (página) ── */
+  .projeto-page { padding: 4rem 2rem 5rem; }
+  .projeto-inner { max-width: 860px; margin: 0 auto; }
+  .projeto-header { text-align: center; margin-bottom: 3rem; }
+  .projeto-card { background: var(--white); border-radius: 20px; padding: 2.5rem 2rem; box-shadow: 0 4px 24px rgba(38,70,83,0.08); margin-bottom: 1.5rem; }
+  .projeto-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--navy); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .projeto-card p { color: #4a5568; line-height: 1.8; margin-bottom: 0.8rem; }
+  .projeto-card p:last-child { margin-bottom: 0; }
+  .projeto-highlight { background: rgba(94,140,97,0.08); border-left: 4px solid var(--sage); border-radius: 0 12px 12px 0; padding: 1.2rem 1.5rem; margin: 1rem 0; }
+  .projeto-highlight p { color: var(--navy); font-weight: 500; margin: 0; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--cream); }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .step-card { background: var(--white); border-radius: 16px; padding: 1.8rem 1.4rem; box-shadow: 0 2px 12px rgba(38,70,83,0.06); position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(38,70,83,0.12); }
+  .step-card::after { content: attr(data-step); position: absolute; top: -10px; right: 12px; font-family: 'Playfair Display', serif; font-size: 4rem; color: rgba(94,140,97,0.08); font-weight: 700; line-height: 1; pointer-events: none; }
+  .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .step-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .step-card p { font-size: 0.85rem; color: var(--gray-text); line-height: 1.6; }
+  .step-check { width: 22px; height: 22px; border-radius: 50%; background: var(--sage); color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; margin-top: 1rem; }
+
+  /* ── COMO USAR O SITE ── */
+  .usar-section { background: var(--white); }
+  .usar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .usar-card { background: var(--cream); border-radius: 16px; padding: 1.8rem 1.4rem; text-align: center; transition: transform 0.2s; }
+  .usar-card:hover { transform: translateY(-3px); }
+  .usar-num { width: 40px; height: 40px; border-radius: 50%; background: var(--sage); color: white; font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; }
+  .usar-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .usar-card p { font-size: 0.85rem; color: var(--gray-text); line-height: 1.6; }
+  .usar-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .usar-cta { text-align: center; margin-top: 2.5rem; }
+
+  /* ── PICKUP ── */
+  .pickup-section { background: var(--navy); }
+  .pickup-section .section-eyebrow { color: var(--orange); }
+  .pickup-section .section-title { color: var(--white); }
+  .pickup-section .section-sub { color: rgba(255,255,255,0.7); }
+  .pickup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 3rem; max-width: 700px; }
+  .pickup-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.8rem 1.4rem; text-align: center; transition: background 0.2s, border-color 0.2s; }
+  .pickup-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(244,162,97,0.4); }
+  .pick-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .pickup-card h3 { color: var(--white); font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .pickup-card p { color: rgba(255,255,255,0.6); font-size: 0.82rem; line-height: 1.5; }
+
+  /* Mapa embed */
+  .map-container { margin-top: 2.5rem; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255,255,255,0.15); }
+  .map-header { background: rgba(255,255,255,0.08); padding: 1rem 1.4rem; display: flex; align-items: center; gap: 0.6rem; }
+  .map-header span { color: var(--white); font-size: 0.88rem; font-weight: 600; }
+  .map-header small { color: rgba(255,255,255,0.5); font-size: 0.78rem; display: block; }
+  .map-search { display: flex; gap: 0.6rem; padding: 1rem 1.4rem; background: rgba(255,255,255,0.04); flex-wrap: wrap; }
+  .map-search input { flex: 1; min-width: 200px; padding: 0.65rem 1rem; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 8px; background: rgba(255,255,255,0.08); color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none; }
+  .map-search input::placeholder { color: rgba(255,255,255,0.4); }
+  .map-search input:focus { border-color: var(--orange); }
+  .map-search button { background: var(--orange); color: white; border: none; padding: 0.65rem 1.2rem; border-radius: 8px; font-weight: 600; font-size: 0.88rem; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+  .map-search button:hover { background: var(--orange-dark); }
+  .map-frame { width: 100%; height: 320px; border: none; display: block; background: rgba(0,0,0,0.2); }
+  .map-tip { padding: 0.8rem 1.4rem; background: rgba(244,162,97,0.08); display: flex; align-items: flex-start; gap: 0.5rem; }
+  .map-tip p { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.5; margin: 0; }
+
+  /* ── NOTIFICAÇÕES ── */
+  .notif-section { background: var(--cream); text-align: center; }
+  .notif-box { background: var(--white); border-radius: 20px; padding: 3rem 2rem; max-width: 560px; margin: 2rem auto 0; box-shadow: 0 4px 24px rgba(38,70,83,0.08); }
+  .notif-box .bell { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .notif-box h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 0.6rem; }
+  .notif-box p { color: var(--gray-text); font-size: 0.92rem; line-height: 1.6; margin-bottom: 1.8rem; }
+  #notif-status { margin-top: 1rem; font-size: 0.85rem; color: var(--gray-text); min-height: 1.2em; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 3rem 2rem 1.5rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 1rem; }
+  .footer-col h4 { color: var(--white); font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .footer-col a { display: block; color: rgba(255,255,255,0.6); font-size: 0.85rem; text-decoration: none; margin-bottom: 0.5rem; cursor: pointer; transition: color 0.2s; min-height: 32px; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 1.2rem; }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
+  .pl-badge { background: rgba(244,162,97,0.15); color: var(--orange); font-size: 0.75rem; font-weight: 600; padding: 0.3rem 0.7rem; border-radius: 6px; }
+
+  /* ── LOGIN ── */
+  .auth-page { min-height: calc(100vh - 68px); display: flex; align-items: center; justify-content: center; padding: 3rem 1rem; background: var(--cream); }
+  .auth-card { background: var(--white); border-radius: 20px; padding: 2.5rem 2rem; width: 100%; max-width: 420px; box-shadow: 0 8px 40px rgba(38,70,83,0.12); }
+  .auth-logo { text-align: center; margin-bottom: 1.8rem; }
+  .auth-logo h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); }
+  .auth-logo p { color: var(--gray-text); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* ── FORM ELEMENTS ── */
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid #e2ddd4; border-radius: 10px;
+    font-family: 'Inter', sans-serif; font-size: 0.92rem; color: var(--navy);
+    background: var(--cream); transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(94,140,97,0.12); }
+  .form-group input.error { border-color: var(--error); }
+  .form-group input.valid { border-color: var(--success); }
+  .field-error { color: var(--error); font-size: 0.78rem; margin-top: 0.3rem; display: none; }
+  .field-error.show { display: block; }
+
+  .btn-full { width: 100%; padding: 0.9rem; border: none; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .btn-sage { background: var(--sage); color: var(--white); }
+  .btn-sage:hover { background: var(--sage-dark); }
+  .btn-orange { background: var(--orange); color: var(--white); }
+  .btn-orange:hover { background: var(--orange-dark); }
+
+  .auth-divider { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: var(--gray-text); font-size: 0.82rem; }
+  .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: #e2ddd4; }
+  .btn-outline-sage { width: 100%; padding: 0.9rem; border: 2px solid var(--sage); background: transparent; color: var(--sage); border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+  .btn-outline-sage:hover { background: var(--sage); color: white; }
+  .auth-link-row { text-align: center; margin-top: 1.2rem; font-size: 0.85rem; color: var(--gray-text); }
+  .auth-link-row a { color: var(--orange); text-decoration: none; font-weight: 600; cursor: pointer; }
+  .auth-note { text-align: center; margin-top: 1.4rem; font-size: 0.78rem; color: var(--gray-text); padding: 0.8rem; background: var(--cream); border-radius: 8px; }
+
+  /* ── CADASTRO FAMÍLIA ── */
+  .cadastro-page { padding: 4rem 2rem 5rem; }
+  .cadastro-inner { max-width: 680px; margin: 0 auto; }
+  .cadastro-header { text-align: center; margin-bottom: 2.5rem; }
+  .cadastro-card { background: var(--white); border-radius: 20px; padding: 2.5rem 2rem; box-shadow: 0 4px 24px rgba(38,70,83,0.08); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); border-bottom: 1px solid #e2ddd4; padding-bottom: 0.6rem; margin: 1.8rem 0 1.2rem; }
+  .checkbox-group { display: flex; align-items: flex-start; gap: 0.7rem; margin-top: 1rem; }
+  .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--sage); flex-shrink: 0; }
+  .checkbox-group label { font-size: 0.85rem; color: #4a5568; line-height: 1.5; font-weight: 400; }
+  .success-msg { display: none; text-align: center; padding: 2rem 1.5rem; }
+  .success-msg.show { display: block; }
+  .success-msg .success-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 0.6rem; }
+  .success-msg p { color: var(--gray-text); font-size: 0.92rem; line-height: 1.6; }
+
+  /* ── CADASTRO ESCOLA ── */
+  .escola-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(244,162,97,0.12); color: var(--orange); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 0.8rem; }
+  .escola-info-box { background: rgba(244,162,97,0.08); border: 1px solid rgba(244,162,97,0.25); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; }
+  .escola-info-box p { font-size: 0.85rem; color: var(--navy); line-height: 1.6; }
+  .escola-info-box strong { color: var(--orange); }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; background: var(--navy); color: white; padding: 1rem 1.4rem; border-radius: 12px; font-size: 0.88rem; box-shadow: 0 8px 32px rgba(0,0,0,0.2); transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1); max-width: 320px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.green { border-left: 4px solid var(--sage); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,0.1); padding: 1.5rem 2rem; z-index: 99; flex-direction: column; gap: 0.5rem; }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { font-size: 1rem; font-weight: 500; color: var(--navy); text-decoration: none; cursor: pointer; padding: 0.6rem 0; border-bottom: 1px solid #f0ebe0; display: block; min-height: 44px; }
+  .mobile-nav .mobile-escola { color: var(--orange) !important; font-weight: 700 !important; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+
+  /* ══════════════════════════════════════
+     RESPONSIVO — TABLET (≤ 1024px)
+  ══════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .hero-inner { gap: 2.5rem; }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .usar-grid { grid-template-columns: 1fr 1fr; }
+    nav { gap: 0.8rem; }
+    nav a { font-size: 0.82rem; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVO — TABLET PEQUENO (≤ 900px)
+  ══════════════════════════════════════ */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .hamburger { display: block; }
+    header { padding: 0 1.2rem; }
+    .hero { padding: 3rem 1.2rem 3rem; min-height: auto; }
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .hero h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .hero-actions { flex-direction: column; gap: 0.8rem; }
+    .hero-actions .btn-primary, .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+    section { padding: 3.5rem 1.2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .steps-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .usar-grid { grid-template-columns: 1fr 1fr; }
+    .pickup-grid { grid-template-columns: 1fr; max-width: 100%; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    footer { padding: 2.5rem 1.2rem 1.2rem; }
+    .auth-page { padding: 2rem 1rem; }
+    .cadastro-page { padding: 2.5rem 1rem 4rem; }
+  }
+
+  /* ══════════════════════════════════════
+     RESPONSIVO — MOBILE (≤ 640px)
+  ══════════════════════════════════════ */
+  @media (max-width: 640px) {
+    .logo-text { font-size: 1rem; }
+    .logo-icon { width: 32px; height: 32px; font-size: 1rem; }
+    .alert-banner { font-size: 0.78rem; padding: 0.6rem 1rem; }
+    .hero { padding: 2.5rem 1rem 2.5rem; }
+    .hero h1 { font-size: 1.6rem; }
+    section { padding: 3rem 1rem; }
+    .section-title { font-size: 1.4rem; }
+    .steps-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .usar-grid { grid-template-columns: 1fr; }
+    .pickup-grid { grid-template-columns: 1fr; max-width: 100%; }
+    .about-image-block { padding: 1.8rem 1rem; }
+    .big-emoji { font-size: 3.5rem; }
+    .pill { font-size: 0.75rem; padding: 0.3rem 0.7rem; }
+    .notif-box { padding: 2rem 1.2rem; }
+    .auth-card { padding: 1.8rem 1rem; border-radius: 16px; }
+    .cadastro-card { padding: 1.5rem 1rem; border-radius: 16px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .btn-full { font-size: 1rem; padding: 1rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 1.5rem; }
+    .footer-bottom { flex-direction: column; text-align: center; gap: 0.4rem; }
+    footer { padding: 2rem 1rem 1rem; }
+    .toast { left: 1rem; right: 1rem; bottom: 1rem; max-width: 100%; }
+    .mobile-nav { padding: 1.2rem 1rem; }
+    .map-frame { height: 240px; }
+    .projeto-card { padding: 1.5rem 1rem; }
+  }
+
+  @media (max-width: 390px) {
+    .hero h1 { font-size: 1.4rem; }
+    .section-title { font-size: 1.25rem; }
+    .logo-text { font-size: 0.9rem; }
+    .auth-card, .cadastro-card { padding: 1.4rem 0.8rem; }
+  }
+
+  @media (max-width: 900px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+
+  /* ── PAINEL ESCOLA ── */
+  .painel-header { background: var(--navy); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .painel-header h1 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.3rem; display: flex; align-items: center; gap: 0.6rem; }
+  .painel-header .badge-tester { background: var(--orange); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 20px; letter-spacing: 0.05em; vertical-align: middle; }
+  .painel-body { max-width: 1000px; margin: 0 auto; padding: 2.5rem 2rem 5rem; }
+  .painel-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; margin-bottom: 2.5rem; }
+  .painel-stat { background: var(--white); border-radius: 14px; padding: 1.2rem 1rem; box-shadow: 0 2px 12px rgba(38,70,83,0.07); text-align: center; }
+  .painel-stat .ps-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); font-weight: 700; }
+  .painel-stat .ps-label { font-size: 0.78rem; color: var(--gray-text); margin-top: 0.2rem; }
+  .painel-section-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sage); border-bottom: 1px solid #e2ddd4; padding-bottom: 0.6rem; margin: 2rem 0 1.2rem; }
+  .marmita-form-card { background: var(--white); border-radius: 16px; padding: 1.8rem; box-shadow: 0 2px 12px rgba(38,70,83,0.07); margin-bottom: 1.5rem; }
+  .marmita-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .dias-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 0.4rem; margin-top: 0.5rem; }
+  .dia-btn { padding: 0.5rem 0.2rem; border: 1.5px solid #e2ddd4; border-radius: 8px; background: var(--cream); font-size: 0.75rem; font-weight: 600; color: var(--gray-text); cursor: pointer; text-align: center; transition: all 0.2s; }
+  .dia-btn.ativo { background: var(--sage); color: white; border-color: var(--sage); }
+  .marmita-lista { background: var(--white); border-radius: 16px; padding: 1.8rem; box-shadow: 0 2px 12px rgba(38,70,83,0.07); }
+  .marmita-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--cream); border-radius: 12px; margin-bottom: 0.8rem; gap: 1rem; flex-wrap: wrap; }
+  .marmita-item:last-child { margin-bottom: 0; }
+  .marmita-info h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+  .marmita-info p { font-size: 0.78rem; color: var(--gray-text); margin-top: 0.2rem; }
+  .marmita-status { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.7rem; border-radius: 20px; }
+  .status-disponivel { background: rgba(94,140,97,0.12); color: var(--sage); }
+  .status-encerrada { background: rgba(224,82,82,0.1); color: var(--error); }
+  .btn-excluir { background: none; border: 1px solid #e2ddd4; color: var(--error); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .btn-excluir:hover { background: var(--error); color: white; border-color: var(--error); }
+  .btn-encerrar { background: none; border: 1px solid var(--orange); color: var(--orange); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.78rem; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .btn-encerrar:hover { background: var(--orange); color: white; }
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--gray-text); }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+  .empty-state p { font-size: 0.9rem; }
+
+  /* Login painel */
+  .painel-login-wrap { min-height: calc(100vh - 68px); display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; background: var(--navy); }
+  .painel-login-card { background: var(--white); border-radius: 20px; padding: 2.5rem 2rem; width: 100%; max-width: 400px; box-shadow: 0 8px 40px rgba(0,0,0,0.2); }
+  .painel-login-card .lock-icon { font-size: 2.5rem; text-align: center; margin-bottom: 0.5rem; }
+  .painel-login-card h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy); text-align: center; margin-bottom: 0.3rem; }
+  .painel-login-card p { color: var(--gray-text); font-size: 0.82rem; text-align: center; margin-bottom: 1.5rem; }
+  .login-error { color: var(--error); font-size: 0.82rem; text-align: center; margin-top: 0.8rem; display: none; }
+  .login-error.show { display: block; }
+
+  @media (max-width: 768px) {
+    .painel-stats { grid-template-columns: 1fr 1fr; }
+    .marmita-grid { grid-template-columns: 1fr; }
+    .dias-grid { grid-template-columns: repeat(4,1fr); }
+    .painel-body { padding: 1.5rem 1rem 4rem; }
+  }
+  @media (max-width: 480px) {
+    .painel-stats { grid-template-columns: 1fr 1fr; }
+    .dias-grid { grid-template-columns: repeat(4,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">🍽️</div>
+    <div class="logo-text">Do Prato ao Lar <span>Iniciativa Social</span></div>
+  </div>
+  <nav>
+    <a onclick="showPage('projeto')">Sobre o Projeto</a>
+    <a onclick="showPage('home'); scrollToId('como-funciona')">Como Funciona</a>
+    <a onclick="showPage('home'); scrollToId('pontos')">Onde Retirar</a>
+    <a class="btn-nav-escola" onclick="showPage('escola')">🏫 Cadastrar Escola</a>
+    <a class="btn-nav" onclick="showPage('painel-login')" style="background:var(--navy);margin-left:0.2rem" title="Acesso restrito">🔐 Painel</a>
+    <a class="btn-nav" onclick="showPage('login')">Entrar</a>
+  </nav>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('projeto'); closeMobileNav()">Sobre o Projeto</a>
+  <a onclick="showPage('home'); closeMobileNav(); scrollToId('como-funciona')">Como Funciona</a>
+  <a onclick="showPage('home'); closeMobileNav(); scrollToId('pontos')">Onde Retirar</a>
+  <a class="mobile-escola" onclick="showPage('escola'); closeMobileNav()">🏫 Cadastrar Escola</a>
+  <a onclick="showPage('painel-login'); closeMobileNav()" style="color:var(--navy);font-weight:700">🔐 Painel da Escola</a>
+  <a onclick="showPage('login'); closeMobileNav()">Entrar</a>
+  <a onclick="showPage('cadastro'); closeMobileNav()">Criar Conta (Família)</a>
+</div>
+
+<!-- TOAST -->
+<div class="toast green" id="toast"></div>
+
+<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="alert-banner">
+    ⚠️ <strong>Atenção:</strong> Este site será ativado após a aprovação do Projeto de Lei regulamentador.
+    <span style="color:rgba(255,255,255,0.7); margin-left:0.3rem;">Cadastre-se para ser notificado!</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-eyebrow">🌿 Iniciativa Social Escolar</span>
+        <h1>Nenhuma refeição boa deve ser <em>desperdiçada</em></h1>
+        <p>As refeições preparadas pela escola e não consumidas são transformadas em marmitas e entregues <strong>exclusivamente a alunos em situação de vulnerabilidade</strong> — com dignidade, cuidado e responsabilidade.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="showPage('cadastro')">🍽️ Quero Receber Marmitas</button>
+          <button class="btn-secondary" onclick="showPage('projeto')">Saiba mais</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="stat-card accent tall">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-num">Famílias</div>
+          <div class="stat-label">Cadastradas receberão marmitas em breve</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🍱</div>
+          <div class="stat-num">0%</div>
+          <div class="stat-label">Desperdício de alimentos adequados</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏫</div>
+          <div class="stat-num">+0</div>
+          <div class="stat-label">Escolas participantes cadastradas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE (resumo) -->
+  <section class="about-section" id="sobre">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Sobre o Projeto</div>
+        <h2 class="section-title">Da cozinha da escola direto para o lar do aluno</h2>
+        <p class="section-sub">O Do Prato ao Lar nasce de uma ideia simples e poderosa: aproveitar o que seria descartado para alimentar quem mais precisa — dentro da própria escola.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>Diariamente, escolas públicas preparam refeições em grande quantidade. Parte do que é produzido acaba sem ser consumido — alimentos de qualidade, preparados com cuidado, que poderiam fazer toda a diferença.</p>
+          <p>O projeto <strong>Do Prato ao Lar</strong> organiza esse excedente em marmitas distribuídas <strong>exclusivamente a alunos da própria escola que se encontram em situação de vulnerabilidade social</strong>. A comida vem da escola e chega até a família desse aluno.</p>
+          <div class="about-pills">
+            <span class="pill">🏫 Comida da própria escola</span>
+            <span class="pill">👦 Exclusivo para alunos</span>
+            <span class="pill">📋 Regulamentado por PL</span>
+            <span class="pill">🌱 Sustentável</span>
+          </div>
+          <div style="margin-top:1.5rem">
+            <button class="btn-secondary" onclick="showPage('projeto')" style="font-size:0.88rem; padding:0.6rem 1.2rem">Ler mais sobre o projeto →</button>
+          </div>
+        </div>
+        <div class="about-image-block reveal">
+          <div class="big-emoji">🏫🍱🏠</div>
+          <p><strong>Apenas alunos matriculados</strong> na escola e identificados em situação de vulnerabilidade social são elegíveis. A alimentação é fornecida integralmente pela escola, sem custos para a família.</p>
+          <div class="about-pills" style="justify-content:center">
+            <span class="pill">Escola → Aluno em vulnerabilidade → Lar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="how-section" id="como-funciona">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Como Funciona</div>
+        <h2 class="section-title">Quatro etapas, uma corrente de cuidado</h2>
+        <p class="section-sub">Um processo simples, seguro e organizado do preparo até a mesa da família.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal" data-step="1">
+          <div class="step-icon">🔍</div>
+          <h3>Separação segura</h3>
+          <p>As sobras adequadas para consumo são avaliadas e separadas com todos os cuidados de higiene e segurança alimentar.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="2">
+          <div class="step-icon">📦</div>
+          <h3>Organização em marmitas</h3>
+          <p>As refeições são embaladas em marmitas identificadas, respeitando normas sanitárias para conservação e transporte.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="3">
+          <div class="step-icon">🏠</div>
+          <h3>Entrega ao aluno</h3>
+          <p>As marmitas são entregues <strong>exclusivamente a alunos matriculados</strong> cadastrados no programa por situação de vulnerabilidade social.</p>
+          <div class="step-check">✓</div>
+        </div>
+        <div class="step-card reveal" data-step="4">
+          <div class="step-icon">🏫</div>
+          <h3>Retirada na escola</h3>
+          <p>A família retira a marmita na <strong>própria escola do aluno</strong> ou, se necessário, em uma escola da rede vizinha. Não há outros pontos.</p>
+          <div class="step-check">✓</div>
+        </div>
+      </div>
+
+      <!-- COMO USAR O SITE -->
+      <div style="margin-top:4rem">
+        <div class="reveal">
+          <div class="section-eyebrow">Como usar este site</div>
+          <h2 class="section-title">Tudo que você precisa fazer aqui</h2>
+          <p class="section-sub">O site tem três caminhos, dependendo de quem você é. Veja qual é o seu:</p>
+        </div>
+        <div class="usar-grid" style="margin-top:2rem">
+          <div class="usar-card reveal">
+            <div class="usar-icon">👨‍👩‍👧</div>
+            <div class="usar-num">1</div>
+            <h3>Sou família de aluno</h3>
+            <p>Clique em <strong>"Quero Receber Marmitas"</strong> ou no menu <strong>"Criar Conta"</strong>, preencha o formulário com os dados do aluno e aguarde a ativação.</p>
+          </div>
+          <div class="usar-card reveal">
+            <div class="usar-icon">🏫</div>
+            <div class="usar-num">2</div>
+            <h3>Sou escola</h3>
+            <p>Clique no botão laranja <strong>"Cadastrar Escola"</strong> no menu superior e preencha os dados da instituição para participar do programa.</p>
+          </div>
+          <div class="usar-card reveal">
+            <div class="usar-icon">🔑</div>
+            <div class="usar-num">3</div>
+            <h3>Já tenho cadastro</h3>
+            <p>Clique em <strong>"Entrar"</strong> no menu superior, informe seu e-mail e senha para acessar sua área e acompanhar seu cadastro.</p>
+          </div>
+        </div>
+        <div class="usar-cta reveal">
+          <button class="btn-primary" onclick="showPage('cadastro')" style="margin-right:0.8rem">👨‍👩‍👧 Cadastrar Família</button>
+          <button class="btn-secondary" onclick="showPage('escola')" style="border-color:var(--orange);color:var(--orange)" onmouseover="this.style.background='var(--orange)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--orange)'">🏫 Cadastrar Escola</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE RETIRAR -->
+  <section class="pickup-section" id="pontos">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Onde Retirar</div>
+        <h2 class="section-title">A retirada acontece na escola</h2>
+        <p class="section-sub">As marmitas são disponibilizadas <strong style="color:var(--orange)">exclusivamente nas dependências escolares</strong> — na própria escola do aluno ou, quando necessário, em uma escola da rede vizinha.</p>
+      </div>
+      <div class="pickup-grid">
+        <div class="pickup-card reveal">
+          <div class="pick-icon">🏫</div>
+          <h3>Escola do Aluno</h3>
+          <p>A retirada é feita diretamente na escola onde o aluno está matriculado, no horário combinado com a equipe escolar.</p>
+        </div>
+        <div class="pickup-card reveal">
+          <div class="pick-icon">🏫📍</div>
+          <h3>Escola Vizinha</h3>
+          <p>Quando necessário, a marmita poderá ser retirada em outra escola da rede municipal ou estadual próxima à residência do aluno.</p>
+        </div>
+      </div>
+
+      <!-- MAPA -->
+      <div class="map-container reveal" style="margin-top:2.5rem">
+        <div class="map-header">
+          <span style="font-size:1.2rem">📍</span>
+          <div>
+            <span>Encontre a escola mais próxima</span>
+            <small>Pesquise pelo nome ou endereço da escola do aluno para ver sua localização</small>
+          </div>
+        </div>
+        <div class="map-search">
+          <input type="text" id="map-search-input" placeholder="Ex: E.E. Prof. João da Silva ou nome do bairro..." onkeydown="if(event.key==='Enter') buscarNoMapa()"/>
+          <button onclick="buscarNoMapa()">🔍 Buscar</button>
+        </div>
+        <iframe id="map-frame" class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14681020!2d-48.0!3d-15.78!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTXCsDQ2JzQ4LjAiUyA0OMKwMDAnMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1234567890"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-tip">
+          <span>💡</span>
+          <p>Digite o nome da escola cadastrada no programa para visualizar o endereço exato no mapa. A retirada ocorre <strong style="color:rgba(255,255,255,0.85)">exclusivamente no local da escola</strong> — não há outros pontos de distribuição.</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="margin-top:1.5rem; background:rgba(244,162,97,0.12); border:1px solid rgba(244,162,97,0.3); border-radius:14px; padding:1.2rem 1.6rem; display:flex; align-items:flex-start; gap:0.8rem; max-width:700px;">
+        <span style="font-size:1.4rem; flex-shrink:0">⚠️</span>
+        <p style="color:rgba(255,255,255,0.85); font-size:0.88rem; line-height:1.7; margin:0">
+          <strong style="color:var(--orange)">Importante:</strong> A retirada das marmitas <strong>não ocorre em outros locais</strong> como centros comunitários, igrejas ou praças. O alimento é fornecido pela escola e permanece sob sua responsabilidade até a entrega.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTIFICAÇÕES -->
+  <section class="notif-section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">Fique por dentro</div>
+        <h2 class="section-title">Receba avisos de distribuição</h2>
+      </div>
+      <div class="notif-box reveal">
+        <span class="bell">🔔</span>
+        <h3>Notificações de Marmitas</h3>
+        <p>Ative as notificações e seja avisado sempre que houver uma nova distribuição de marmitas na escola do seu filho.</p>
+        <button class="btn-primary" onclick="requestNotification()" id="notif-btn" style="width:100%; justify-content:center">
+          🔔 Ativar Notificações
+        </button>
+        <div id="notif-status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo" onclick="showPage('home')" style="margin-bottom:0.8rem">
+            <div class="logo-icon" style="width:36px;height:36px;font-size:1.1rem">🍽️</div>
+            <div class="logo-text" style="color:white">Do Prato ao Lar <span>Iniciativa Social</span></div>
+          </div>
+          <p>Transformando o excedente das refeições escolares em dignidade e alimentação para alunos em situação de vulnerabilidade.</p>
+          <div style="margin-top:1rem"><span class="pl-badge">⚖️ Aguardando aprovação do PL</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a onclick="showPage('projeto')">Sobre o Projeto</a>
+          <a onclick="showPage('home'); scrollToId('como-funciona')">Como Funciona</a>
+          <a onclick="showPage('home'); scrollToId('pontos')">Onde Retirar</a>
+        </div>
+        <div class="footer-col">
+          <h4>Acesso</h4>
+          <a onclick="showPage('login')">Entrar</a>
+          <a onclick="showPage('cadastro')">Cadastrar Família</a>
+          <a onclick="showPage('escola')">Cadastrar Escola</a>
+        </div>
+      </div>
+      <hr class="footer-divider"/>
+      <div class="footer-bottom">
+        <span>© 2024 Do Prato ao Lar. Todos os direitos reservados.</span>
+        <span style="color:rgba(255,255,255,0.4)">Feito com 💚 pela comunidade</span>
+      </div>
+    </div>
+  </footer>
+</div><!-- /home -->
+
+
+<!-- ═══════════════ SOBRE O PROJETO ═══════════════ -->
+<div class="page" id="page-projeto">
+  <div class="projeto-page">
+    <div class="projeto-inner">
+      <div class="projeto-header">
+        <div class="section-eyebrow" style="display:inline-block">Conheça a Iniciativa</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Sobre o Projeto Do Prato ao Lar</h2>
+        <p style="color:var(--gray-text);font-size:0.95rem;margin-top:0.5rem;line-height:1.7">Entenda o que é, como surgiu, quem pode participar e qual é o impacto esperado do programa.</p>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🌿 O que é o Do Prato ao Lar?</h3>
+        <p>O <strong>Do Prato ao Lar</strong> é uma iniciativa social que tem como objetivo aproveitar os alimentos preparados nas escolas públicas que não foram consumidos durante o horário de refeição, transformando-os em marmitas para serem distribuídas a alunos em situação de vulnerabilidade social.</p>
+        <p>A proposta é simples: o que seria descartado se torna alimento com dignidade para quem precisa — e tudo acontece dentro da própria escola, sem intermediários.</p>
+        <div class="projeto-highlight">
+          <p>🏫 A comida é fornecida <strong>exclusivamente pela escola</strong> e destinada somente a <strong>alunos matriculados naquela instituição</strong> que estejam em situação de vulnerabilidade social comprovada.</p>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>⚖️ Situação Legal</h3>
+        <p>Este site será <strong>oficialmente liberado e ativado</strong> somente após a aprovação e entrada em vigor do <strong>Projeto de Lei (PL)</strong> responsável pela regulamentação da iniciativa.</p>
+        <p>Enquanto isso, famílias e escolas já podem realizar o <strong>pré-cadastro</strong>, que será ativado automaticamente quando o projeto entrar em vigor.</p>
+        <div class="projeto-highlight">
+          <p>📋 Os cadastros realizados agora ficam salvos e serão ativados assim que houver aprovação legal. Nenhum dado será perdido.</p>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>👨‍👩‍👧 Quem pode receber as marmitas?</h3>
+        <p>As marmitas são destinadas <strong>exclusivamente a alunos matriculados</strong> nas escolas participantes do programa que se enquadrem nos critérios de vulnerabilidade social definidos pela equipe escolar e pelos órgãos reguladores.</p>
+        <p>O responsável pelo aluno deve realizar o cadastro neste site. A elegibilidade será avaliada e confirmada pela equipe da escola após análise do cadastro.</p>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🏫 Como as escolas participam?</h3>
+        <p>As escolas interessadas em participar do programa devem realizar o <strong>cadastro institucional</strong> neste site, informando os dados básicos da instituição e o responsável pelo programa dentro da escola.</p>
+        <p>Após o cadastro, a escola receberá orientações sobre como separar as refeições adequadas para consumo, embalar as marmitas e organizar a distribuição aos alunos cadastrados.</p>
+        <div style="margin-top:1.5rem">
+          <button class="btn-primary" onclick="showPage('escola')" style="font-size:0.9rem">🏫 Cadastrar minha escola →</button>
+        </div>
+      </div>
+
+      <div class="projeto-card reveal">
+        <h3>🍱 Como funciona na prática?</h3>
+        <p><strong>1. Separação:</strong> Ao final do horário de refeição, as sobras adequadas para consumo são avaliadas e separadas com todos os cuidados higiênico-sanitários.</p>
+        <p><strong>2. Embalagem:</strong> As refeições são acondicionadas em marmitas identificadas, respeitando normas de conservação e segurança alimentar.</p>
+        <p><strong>3. Distribuição:</strong> As marmitas são entregues diretamente aos alunos cadastrados, ou retiradas por seus responsáveis na escola.</p>
+        <p><strong>4. Retirada:</strong> A retirada ocorre <strong>apenas na escola do aluno</strong> ou, quando necessário, em escola vizinha da rede — nunca em outros locais.</p>
+      </div>
+
+      <div style="text-align:center; margin-top:2rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+        <button class="btn-primary" onclick="showPage('cadastro')">🍽️ Cadastrar minha família</button>
+        <button class="btn-secondary" onclick="showPage('home')">← Voltar ao início</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /projeto -->
+
+
+<!-- ═══════════════ LOGIN PAGE ═══════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon" style="width:52px;height:52px;font-size:1.6rem;margin:0 auto 0.7rem">🍽️</div>
+        <h2>Bem-vindo de volta</h2>
+        <p>Acesse sua conta do Do Prato ao Lar</p>
+      </div>
+      <div class="form-group">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" placeholder="seu@email.com" oninput="validateField(this,'email')"/>
+        <div class="field-error" id="login-email-err">Por favor, insira um e-mail válido.</div>
+      </div>
+      <div class="form-group">
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" placeholder="••••••••" oninput="validateField(this,'password')"/>
+        <div class="field-error" id="login-senha-err">A senha deve ter pelo menos 6 caracteres.</div>
+      </div>
+      <div style="text-align:right;margin:-0.5rem 0 1rem">
+        <a onclick="showToast('Um link de redefinição será enviado ao seu e-mail.')" style="font-size:0.82rem;color:var(--orange);cursor:pointer;font-weight:600">Esqueci minha senha</a>
+      </div>
+      <button class="btn-full btn-sage" onclick="handleLogin()">Entrar</button>
+      <div class="auth-divider">ou</div>
+      <button class="btn-outline-sage" onclick="showPage('cadastro')">Cadastrar família</button>
+      <button class="btn-outline-sage" onclick="showPage('escola')" style="margin-top:0.6rem; border-color:var(--orange); color:var(--orange)" onmouseover="this.style.background='var(--orange)';this.style.color='white'" onmouseout="this.style.background='transparent';this.style.color='var(--orange)'">🏫 Cadastrar escola</button>
+      <div class="auth-note">🔒 Acesso restrito a famílias e escolas cadastradas.</div>
+      <div class="auth-link-row" style="margin-top:1.5rem"><a onclick="showPage('home')">← Voltar para o início</a></div>
+    </div>
+  </div>
+</div><!-- /login -->
+
+
+<!-- ═══════════════ CADASTRO FAMÍLIA ═══════════════ -->
+<div class="page" id="page-cadastro">
+  <div class="cadastro-page">
+    <div class="cadastro-inner">
+      <div class="cadastro-header">
+        <div class="section-eyebrow" style="display:inline-block">Pré-cadastro — Família</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Cadastre o aluno no programa</h2>
+        <p style="color:var(--gray-text);font-size:0.92rem;margin-top:0.5rem">As marmitas são fornecidas <strong>exclusivamente pela escola</strong> e destinadas a <strong>alunos em situação de vulnerabilidade</strong>. Preencha os dados para entrar na lista.</p>
+      </div>
+
+      <div class="cadastro-card">
+        <div class="success-msg" id="cadastro-success">
+          <div class="success-icon">🎉</div>
+          <h3>Pré-cadastro realizado!</h3>
+          <p>Sua família foi registrada com sucesso. Você receberá uma notificação assim que o projeto entrar em vigor e as distribuições começarem.</p>
+          <button class="btn-full btn-sage" style="margin-top:2rem" onclick="showPage('home')">Voltar ao início</button>
+        </div>
+
+        <div id="cadastro-form">
+          <div class="form-section-title">Dados do Responsável</div>
+          <div class="form-group">
+            <label>Nome completo do responsável *</label>
+            <input type="text" id="cad-nome" placeholder="Maria Silva Santos"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CPF *</label>
+              <input type="text" id="cad-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"/>
+            </div>
+            <div class="form-group">
+              <label>Telefone / WhatsApp *</label>
+              <input type="tel" id="cad-tel" placeholder="(00) 00000-0000" maxlength="15" oninput="maskPhone(this)"/>
+            </div>
+          </div>
+                    <div class="form-group">
+            <label>E-mail *</label>
+            <input type="email" id="cad-email" placeholder="seu@email.com"/>
+          </div>
+
+          <div class="form-section-title">Dados do Aluno</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo do aluno *</label>
+              <input type="text" id="cad-aluno" placeholder="João Silva Santos"/>
+            </div>
+            <div class="form-group">
+              <label>Ano / Série *</label>
+              <select id="cad-serie">
+                <option value="">Selecione</option>
+                <option>1º ano – Fundamental I</option>
+                <option>2º ano – Fundamental I</option>
+                <option>3º ano – Fundamental I</option>
+                <option>4º ano – Fundamental I</option>
+                <option>5º ano – Fundamental I</option>
+                <option>6º ano – Fundamental II</option>
+                <option>7º ano – Fundamental II</option>
+                <option>8º ano – Fundamental II</option>
+                <option>9º ano – Fundamental II</option>
+                <option>1º ano – Ensino Médio</option>
+                <option>2º ano – Ensino Médio</option>
+                <option>3º ano – Ensino Médio</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Nome da escola *</label>
+            <input type="text" id="cad-escola" placeholder="Ex: E.E. Prof. João da Silva"/>
+          </div>
+
+          <div class="form-section-title">Endereço</div>
+          <div class="form-group">
+            <label>Rua e número *</label>
+            <input type="text" id="cad-rua" placeholder="Rua das Flores, 123"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bairro *</label>
+              <input type="text" id="cad-bairro" placeholder="Nome do bairro"/>
+            </div>
+            <div class="form-group">
+              <label>CEP *</label>
+              <input type="text" id="cad-cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)"/>
+            </div>
+          </div>
+
+          <div class="form-section-title">Dados da Família</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pessoas na família *</label>
+              <select id="cad-pessoas">
+                <option value="">Selecione</option>
+                <option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option>
+                <option>4 pessoas</option><option>5 pessoas</option><option>6 ou mais</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Crianças (0–12 anos)</label>
+              <select id="cad-criancas">
+                <option value="">Selecione</option>
+                <option>Nenhuma</option><option>1 criança</option><option>2 crianças</option>
+                <option>3 crianças</option><option>4 ou mais</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Local de retirada preferido *</label>
+            <select id="cad-ponto">
+              <option value="">Selecione</option>
+              <option>Escola do aluno (retirada direta)</option>
+              <option>Escola vizinha da rede municipal</option>
+              <option>Escola vizinha da rede estadual</option>
+            </select>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="cad-notif"/>
+            <label for="cad-notif">Autorizo o recebimento de notificações sobre novas distribuições de marmitas pelo programa Do Prato ao Lar.</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="cad-termos"/>
+            <label for="cad-termos">Declaro que as informações fornecidas são verdadeiras e concordo com os termos do programa. *</label>
+          </div>
+
+          <button class="btn-full btn-sage" onclick="handleCadastro()" style="margin-top:1.8rem">🍽️ Fazer Pré-Cadastro</button>
+
+          <div style="margin-top:1.2rem;padding:1rem;background:rgba(94,140,97,0.08);border-radius:10px;border-left:3px solid var(--sage)">
+            <p style="font-size:0.8rem;color:var(--navy);font-weight:600;margin-bottom:0.3rem">⚠️ Critério de elegibilidade</p>
+            <p style="font-size:0.78rem;color:var(--gray-text);line-height:1.6">As marmitas são fornecidas <strong>exclusivamente pela escola</strong> e destinadas a <strong>alunos matriculados em situação de vulnerabilidade social</strong>. O cadastro está sujeito à análise e aprovação pela equipe escolar.</p>
+          </div>
+
+          <p style="text-align:center;font-size:0.78rem;color:var(--gray-text);margin-top:1rem">Seu cadastro será ativado automaticamente quando o projeto entrar em vigor.</p>
+          <div class="auth-link-row">Já tem conta? <a onclick="showPage('login')">Entrar</a> &nbsp;·&nbsp; <a onclick="showPage('home')">← Início</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /cadastro família -->
+
+
+<!-- ═══════════════ CADASTRO ESCOLA ═══════════════ -->
+<div class="page" id="page-escola">
+  <div class="cadastro-page">
+    <div class="cadastro-inner">
+      <div class="cadastro-header">
+        <div class="escola-badge">🏫 Cadastro Institucional</div>
+        <h2 class="section-title" style="margin-top:0.4rem">Cadastre sua escola no programa</h2>
+        <p style="color:var(--gray-text);font-size:0.92rem;margin-top:0.5rem">Escolas que desejam participar do Do Prato ao Lar devem realizar o cadastro abaixo. Após análise, a instituição receberá orientações para iniciar a distribuição.</p>
+      </div>
+
+      <div class="escola-info-box">
+        <p>🍱 Ao se cadastrar, sua escola manifesta interesse em <strong>doar o excedente alimentar</strong> das refeições preparadas para alunos em situação de vulnerabilidade matriculados na própria instituição. A participação é <strong>voluntária e gratuita</strong>.</p>
+      </div>
+
+      <div class="cadastro-card">
+        <div class="success-msg" id="escola-success">
+          <div class="success-icon">🏫✅</div>
+          <h3>Escola cadastrada com sucesso!</h3>
+          <p>O cadastro da sua escola foi recebido. Em breve a equipe do programa entrará em contato com o responsável informado para dar continuidade ao processo.</p>
+          <button class="btn-full btn-orange" style="margin-top:2rem" onclick="showPage('home')">Voltar ao início</button>
+        </div>
+
+        <div id="escola-form">
+          <div class="form-section-title">Dados da Escola</div>
+          <div class="form-group">
+            <label>Nome completo da escola *</label>
+            <input type="text" id="esc-nome" placeholder="Ex: E.E. Prof. João da Silva"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>CNPJ *</label>
+              <input type="text" id="esc-cnpj" placeholder="00.000.000/0000-00" maxlength="18" oninput="maskCNPJ(this)"/>
+            </div>
+            <div class="form-group">
+              <label>Tipo de rede *</label>
+              <select id="esc-rede">
+                <option value="">Selecione</option>
+                <option>Municipal</option>
+                <option>Estadual</option>
+                <option>Federal</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Endereço da Escola</div>
+          <div class="form-group">
+            <label>Rua e número *</label>
+            <input type="text" id="esc-rua" placeholder="Av. Principal, 456"/>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Bairro *</label>
+              <input type="text" id="esc-bairro" placeholder="Nome do bairro"/>
+            </div>
+            <div class="form-group">
+              <label>CEP *</label>
+              <input type="text" id="esc-cep" placeholder="00000-000" maxlength="9" oninput="maskCEP(this)"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cidade *</label>
+              <input type="text" id="esc-cidade" placeholder="Nome da cidade"/>
+            </div>
+            <div class="form-group">
+              <label>Estado *</label>
+              <select id="esc-estado">
+                <option value="">UF</option>
+                <option>AC</option><option>AL</option><option>AM</option><option>AP</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MG</option><option>MS</option>
+                <option>MT</option><option>PA</option><option>PB</option><option>PE</option>
+                <option>PI</option><option>PR</option><option>RJ</option><option>RN</option>
+                <option>RO</option><option>RR</option><option>RS</option><option>SC</option>
+                <option>SE</option><option>SP</option><option>TO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section-title">Responsável pelo Programa</div>
+          <div class="form-group">
+            <label>Nome do responsável *</label>
+            <input type="text" id="esc-resp" placeholder="Nome do diretor(a) ou coordenador(a)"/>
+          </div>
+          <div class="form-row">
+                        <div class="form-group">
+              <label>E-mail institucional *</label>
+              <input type="email" id="esc-email" placeholder="escola@email.com"/>
+            </div>
+            <div class="form-group">
+              <label>Telefone *</label>
+              <input type="tel" id="esc-tel" placeholder="(00) 0000-0000" maxlength="15" oninput="maskPhone(this)"/>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="esc-termos"/>
+            <label for="esc-termos">Declaro que sou responsável autorizado pela instituição e que as informações fornecidas são verdadeiras. Concordo com a participação da escola no programa Do Prato ao Lar. *</label>
+          </div>
+
+          <button class="btn-full btn-orange" onclick="handleEscolaCadastro()" style="margin-top:1.8rem">🏫 Cadastrar Escola no Programa</button>
+
+          <div style="margin-top:1.2rem;padding:1rem;background:rgba(244,162,97,0.08);border-radius:10px;border-left:3px solid var(--orange)">
+            <p style="font-size:0.8rem;color:var(--navy);font-weight:600;margin-bottom:0.3rem">📋 Próximos passos</p>
+            <p style="font-size:0.78rem;color:var(--gray-text);line-height:1.6">Após o cadastro, a equipe do programa entrará em contato com o responsável informado para validar a participação e enviar o protocolo de distribuição alimentar.</p>
+          </div>
+
+          <div class="auth-link-row" style="margin-top:1.2rem"><a onclick="showPage('home')">← Voltar ao início</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /cadastro escola -->
+
+
+<script>
+let painelLogado = false;
+let marmitas = [];
+
+// ── NAVEGAÇÃO ──
+function showPage(name) {
+  // Proteger painel — redireciona para login se não estiver logado
+  if (name === 'painel' && !painelLogado) { name = 'painel-login'; }
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + name);
+  if (target) {
+    target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } else {
+    console.warn('Página não encontrada:', name);
+  }
+}
+function scrollToId(id) {
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior: 'smooth'});
+  }, 120);
+}
+
+// ── MOBILE NAV ──
+function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── VALIDAÇÃO ──
+function validateField(input, type) {
+  const errEl = document.getElementById(input.id + '-err');
+  let valid = true;
+  if (type === 'email') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+  if (type === 'password') valid = input.value.length >= 6;
+  input.classList.toggle('error', !valid && input.value.length > 0);
+  input.classList.toggle('valid', valid);
+  if (errEl) errEl.classList.toggle('show', !valid && input.value.length > 0);
+}
+
+// ── MÁSCARAS ──
+function maskCPF(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d{0,3})/,'$1.$2');
+  el.value = v;
+}
+function maskPhone(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4})/,'($1) $2-$3');
+  else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+  el.value = v;
+}
+function maskCEP(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,8);
+  if (v.length > 5) v = v.replace(/(\d{5})(\d{0,3})/,'$1-$2');
+  el.value = v;
+}
+function maskCNPJ(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,14);
+  if (v.length > 12) v = v.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2})/,'$1.$2.$3/$4-$5');
+  else if (v.length > 8) v = v.replace(/(\d{2})(\d{3})(\d{3})(\d{0,4})/,'$1.$2.$3/$4');
+  else if (v.length > 5) v = v.replace(/(\d{2})(\d{3})(\d{0,3})/,'$1.$2.$3');
+  else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,3})/,'$1.$2');
+  el.value = v;
+}
+
+// ── LOGIN ──
+function handleLogin() {
+  const email = document.getElementById('login-email');
+  const senha = document.getElementById('login-senha');
+  validateField(email, 'email');
+  validateField(senha, 'password');
+  if (!email.classList.contains('valid') || !senha.classList.contains('valid')) {
+    showToast('⚠️ Por favor, corrija os campos antes de continuar.');
+    return;
+  }
+  showToast('✅ Acesso verificado. Redirecionando...');
+  setTimeout(() => showPage('home'), 1800);
+}
+
+// ── CADASTRO FAMÍLIA ──
+function handleCadastro() {
+  const required = ['cad-nome','cad-cpf','cad-tel','cad-email','cad-aluno','cad-serie','cad-escola','cad-rua','cad-bairro','cad-cep','cad-pessoas','cad-ponto'];
+  let ok = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || !el.value.trim()) { if(el) el.style.borderColor = 'var(--error)'; ok = false; }
+    else el.style.borderColor = '';
+  });
+  if (!document.getElementById('cad-termos').checked) {
+    showToast('⚠️ Você precisa aceitar os termos para continuar.'); return;
+  }
+  if (!ok) { showToast('⚠️ Preencha todos os campos obrigatórios.'); return; }
+  document.getElementById('cadastro-form').style.display = 'none';
+  document.getElementById('cadastro-success').classList.add('show');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  showToast('🎉 Pré-cadastro realizado com sucesso!');
+}
+
+// ── CADASTRO ESCOLA ──
+function handleEscolaCadastro() {
+  const required = ['esc-nome','esc-cnpj','esc-rede','esc-rua','esc-bairro','esc-cep','esc-cidade','esc-estado','esc-resp','esc-email','esc-tel'];
+  let ok = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || !el.value.trim()) { if(el) el.style.borderColor = 'var(--error)'; ok = false; }
+    else el.style.borderColor = '';
+  });
+  if (!document.getElementById('esc-termos').checked) {
+    showToast('⚠️ Você precisa aceitar os termos para continuar.'); return;
+  }
+  if (!ok) { showToast('⚠️ Preencha todos os campos obrigatórios.'); return; }
+  document.getElementById('escola-form').style.display = 'none';
+  document.getElementById('escola-success').classList.add('show');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  showToast('🏫 Escola cadastrada com sucesso!');
+}
+
+// ── MAPA ──
+function buscarNoMapa() {
+  const query = document.getElementById('map-search-input').value.trim();
+  if (!query) { showToast('⚠️ Digite o nome ou endereço da escola.'); return; }
+  const encoded = encodeURIComponent('escola ' + query + ' Brasil');
+  document.getElementById('map-frame').src =
+    'https://maps.google.com/maps?q=' + encoded + '&output=embed&hl=pt-BR';
+  showToast('🔍 Buscando no mapa...');
+}
+
+// ── NOTIFICAÇÕES ──
+function requestNotification() {
+  const btn = document.getElementById('notif-btn');
+  const status = document.getElementById('notif-status');
+  if (!('Notification' in window)) { status.textContent = 'Seu navegador não suporta notificações.'; return; }
+  if (Notification.permission === 'granted') {
+    status.textContent = '✅ Notificações já estão ativadas!';
+    new Notification('Do Prato ao Lar 🍽️', { body: 'Você será notificado sobre novas distribuições de marmitas!' });
+    return;
+  }
+  Notification.requestPermission().then(permission => {
+    if (permission === 'granted') {
+      btn.textContent = '✅ Notificações ativadas!';
+      btn.style.background = 'var(--sage)';
+      status.textContent = '🎉 Perfeito! Avisaremos você sobre cada distribuição.';
+      new Notification('Do Prato ao Lar 🍽️', { body: 'Você será avisado sobre as distribuições de marmitas!' });
+    } else {
+      status.textContent = 'Permissão negada. Você pode ativar nas configurações do navegador.';
+    }
+  });
+}
+
+
+
+// ═══════════════════════════════════
+// PAINEL DA ESCOLA
+// ═══════════════════════════════════
+const PAINEL_USERS = [
+  { user: 'escola@escola.com',  pass: '1234',   nome: 'Escola (Tester)' },
+  { user: 'admin@pratolar.com', pass: 'admin2024', nome: 'Administrador' }
+];
+
+
+
+function loginPainel() {
+  const u = document.getElementById('painel-user').value.trim().toLowerCase();
+  const p = document.getElementById('painel-pass').value;
+  const errEl = document.getElementById('painel-login-error');
+  const match = PAINEL_USERS.find(x => x.user === u && x.pass === p);
+  if (!match) { errEl.classList.add('show'); return; }
+  errEl.classList.remove('show');
+  painelLogado = true;
+  document.getElementById('painel-user-label').textContent = '👤 ' + match.nome;
+  document.getElementById('painel-user').value = '';
+  document.getElementById('painel-pass').value = '';
+  showPage('painel');
+  renderMarmitas();
+  showToast('✅ Bem-vindo(a), ' + match.nome + '!');
+}
+
+function logoutPainel() {
+  painelLogado = false;
+  showPage('home');
+  showToast('👋 Você saiu do painel.');
+}
+
+function toggleDia(el) { el.classList.toggle('ativo'); }
+
+function adicionarMarmita() {
+  const cardapio = document.getElementById('m-cardapio').value.trim();
+  const qtd = document.getElementById('m-qtd').value.trim();
+  const data = document.getElementById('m-data').value;
+  const hora = document.getElementById('m-hora').value;
+  const obs = document.getElementById('m-obs').value.trim();
+  const dias = [...document.querySelectorAll('.dia-btn.ativo')].map(d => d.dataset.dia).join(', ');
+
+  if (!cardapio || !qtd || !data || !hora) {
+    showToast('⚠️ Preencha cardápio, quantidade, data e horário.'); return;
+  }
+
+  const [ano, mes, dia] = data.split('-');
+  const dataFmt = dia + '/' + mes + '/' + ano;
+
+  marmitas.unshift({
+    id: Date.now(),
+    cardapio, qtd: parseInt(qtd), data: dataFmt, hora, obs, dias,
+    status: 'disponivel'
+  });
+
+  // Limpar form
+  document.getElementById('m-cardapio').value = '';
+  document.getElementById('m-qtd').value = '';
+  document.getElementById('m-data').value = '';
+  document.getElementById('m-hora').value = '';
+  document.getElementById('m-obs').value = '';
+  document.querySelectorAll('.dia-btn.ativo').forEach(d => d.classList.remove('ativo'));
+
+  renderMarmitas();
+  atualizarStats();
+  showToast('🍱 Oferta publicada com sucesso!');
+}
+
+function encerrarMarmita(id) {
+  const m = marmitas.find(x => x.id === id);
+  if (m) { m.status = 'encerrada'; renderMarmitas(); atualizarStats(); showToast('✅ Oferta encerrada.'); }
+}
+
+function excluirMarmita(id) {
+  marmitas = marmitas.filter(x => x.id !== id);
+  renderMarmitas(); atualizarStats();
+  showToast('🗑️ Oferta removida.');
+}
+
+function renderMarmitas() {
+  const container = document.getElementById('marmita-lista-inner');
+  if (marmitas.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🍱</div><p>Nenhuma oferta publicada ainda.<br>Use o formulário acima para adicionar.</p></div>';
+    return;
+  }
+  container.innerHTML = marmitas.map(m => `
+    <div class="marmita-item">
+      <div class="marmita-info">
+        <h4>🍱 ${m.cardapio}</h4>
+        <p>📦 ${m.qtd} marmitas &nbsp;·&nbsp; 📅 ${m.data} &nbsp;·&nbsp; ⏰ até ${m.hora}${m.dias ? ' &nbsp;·&nbsp; 📆 ' + m.dias : ''}${m.obs ? '<br>💬 ' + m.obs : ''}</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap">
+        <span class="marmita-status ${m.status === 'disponivel' ? 'status-disponivel' : 'status-encerrada'}">
+          ${m.status === 'disponivel' ? '✅ Disponível' : '🔴 Encerrada'}
+        </span>
+        ${m.status === 'disponivel' ? `<button class="btn-encerrar" onclick="encerrarMarmita(${m.id})">Encerrar</button>` : ''}
+        <button class="btn-excluir" onclick="excluirMarmita(${m.id})">Excluir</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function atualizarStats() {
+  const ativas = marmitas.filter(m => m.status === 'disponivel');
+  const encerradas = marmitas.filter(m => m.status === 'encerrada');
+  const totalMarmitas = ativas.reduce((s, m) => s + m.qtd, 0);
+  document.getElementById('stat-total').textContent = marmitas.length;
+  document.getElementById('stat-ativas').textContent = ativas.length;
+  document.getElementById('stat-marmitas').textContent = totalMarmitas;
+  document.getElementById('stat-encerradas').textContent = encerradas.length;
+}
+
+// Proteger acesso direto ao painel — integrado na função original
+// (proteção já embutida na função showPage principal abaixo)
+
+// Data mínima = hoje
+document.addEventListener('DOMContentLoaded', () => {
+  const dateInput = document.getElementById('m-data');
+  if (dateInput) { dateInput.min = new Date().toISOString().split('T')[0]; }
+});
+
+</script>
+
+<!-- ═══════════════ LOGIN PAINEL ESCOLA ═══════════════ -->
+<div class="page" id="page-painel-login">
+  <div class="painel-login-wrap">
+    <div class="painel-login-card">
+      <div class="lock-icon">🔐</div>
+      <h2>Painel da Escola</h2>
+      <p>Acesso restrito à instituição cadastrada no programa.</p>
+      <div class="form-group">
+        <label>Usuário</label>
+        <input type="email" id="painel-user" placeholder="escola@email.com"/>
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="painel-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginPainel()"/>
+      </div>
+      <div class="login-error" id="painel-login-error">❌ Usuário ou senha incorretos.</div>
+      <button class="btn-full btn-sage" onclick="loginPainel()" style="margin-top:1rem">Entrar no Painel</button>
+      <div class="auth-link-row" style="margin-top:1rem"><a onclick="showPage('home')">← Voltar ao site</a></div>
+      <div style="margin-top:1.5rem; padding:0.8rem; background:rgba(244,162,97,0.08); border-radius:8px; text-align:center">
+        <p style="font-size:0.75rem; color:var(--gray-text)">🧪 <strong>Versão Tester</strong> — Credenciais de acesso enviadas ao administrador.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAINEL ESCOLA ═══════════════ -->
+<div class="page" id="page-painel">
+  <div class="painel-header">
+    <h1>🍽️ Painel da Escola <span class="badge-tester">TESTER</span></h1>
+    <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap">
+      <span style="color:rgba(255,255,255,0.6); font-size:0.82rem" id="painel-user-label"></span>
+      <button onclick="logoutPainel()" style="background:rgba(255,255,255,0.1); color:white; border:1px solid rgba(255,255,255,0.2); padding:0.4rem 1rem; border-radius:8px; cursor:pointer; font-size:0.82rem; font-weight:600; transition:background 0.2s" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Sair</button>
+    </div>
+  </div>
+
+  <div class="painel-body">
+    <!-- Stats -->
+    <div class="painel-stats">
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-total">0</div>
+        <div class="ps-label">Total de distribuições</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-ativas" style="color:var(--sage)">0</div>
+        <div class="ps-label">Disponíveis agora</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-marmitas" style="color:var(--orange)">0</div>
+        <div class="ps-label">Marmitas ofertadas</div>
+      </div>
+      <div class="painel-stat">
+        <div class="ps-num" id="stat-encerradas">0</div>
+        <div class="ps-label">Encerradas</div>
+      </div>
+    </div>
+
+    <!-- Formulário nova oferta -->
+    <div class="painel-section-title">➕ Nova Oferta de Marmitas</div>
+    <div class="marmita-form-card">
+      <div class="marmita-grid">
+        <div class="form-group">
+          <label>Refeição / Cardápio *</label>
+          <input type="text" id="m-cardapio" placeholder="Ex: Arroz, feijão, frango e salada"/>
+        </div>
+        <div class="form-group">
+          <label>Quantidade de marmitas *</label>
+          <input type="number" id="m-qtd" placeholder="Ex: 20" min="1" max="500"/>
+        </div>
+        <div class="form-group">
+          <label>Data de retirada *</label>
+          <input type="date" id="m-data"/>
+        </div>
+        <div class="form-group">
+          <label>Horário limite de retirada *</label>
+          <input type="time" id="m-hora"/>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:0.5rem">
+        <label>Observações (opcional)</label>
+        <input type="text" id="m-obs" placeholder="Ex: Contém glúten. Retirar na portaria."/>
+      </div>
+      <div class="form-group">
+        <label>Dias de distribuição</label>
+        <div class="dias-grid">
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Dom">Dom</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Seg">Seg</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Ter">Ter</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Qua">Qua</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Qui">Qui</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Sex">Sex</div>
+          <div class="dia-btn" onclick="toggleDia(this)" data-dia="Sáb">Sáb</div>
+        </div>
+      </div>
+      <button class="btn-full btn-orange" onclick="adicionarMarmita()" style="margin-top:1.2rem">🍱 Publicar Oferta de Marmitas</button>
+    </div>
+
+    <!-- Lista de ofertas -->
+    <div class="painel-section-title">📋 Ofertas Publicadas</div>
+    <div class="marmita-lista">
+      <div id="marmita-lista-inner">
+        <div class="empty-state">
+          <div class="empty-icon">🍱</div>
+          <p>Nenhuma oferta publicada ainda.<br>Use o formulário acima para adicionar.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
